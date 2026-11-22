@@ -26,25 +26,21 @@ namespace TestMemédexOrganAIzer
 
             Console.WriteLine("Provisioning...");
             using (Provision provision = new Provision(config))
-            {
-                /*
+            {                
                 Console.WriteLine($"python -m venv \"{config.PythonVEnv.FullName}\"");
-                provision.SetupVirtualEnvironment();
-                */
+                provision.SetupVirtualEnvironment();                
 
                 Console.WriteLine("SetEnvironmentVariables:");
                 provision.SetEnvironmentVariables();
 
                 Console.WriteLine("InitializePythonRuntime:");
                 provision.InitializePythonRuntime();
-
-                /*
+                                
                 Console.WriteLine($"pip install --upgrade pip");
                 provision.PipUpgradePip();
                
                 Console.WriteLine($"pip install -r requirements.txt");
-                provision.PipInstallRequirementsTxt();
-                */
+                provision.PipInstallRequirementsTxt();                
 
                 Console.WriteLine($"Install: Python Scripts");
                 provision.InstallPythonScripts();
