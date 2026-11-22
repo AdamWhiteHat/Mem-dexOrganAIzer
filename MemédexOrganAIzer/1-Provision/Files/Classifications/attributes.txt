@@ -1,0 +1,13 @@
+animated
+clipart
+line drawing
+cartoon
+photograph
+transparent
+high-contrast
+low-contrast
+high-quality
+blurry
+pixelated
+compression artifacts
+corrupt

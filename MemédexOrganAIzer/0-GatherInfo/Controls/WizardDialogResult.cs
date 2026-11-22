@@ -4,9 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MemédexOrganAIzer._1_FirstRun
+namespace MemédexOrganAIzer._0_GatherInfo.Controls
 {
-    internal class Provision
+    public enum WizardDialogResult
     {
+        Back,
+        Next,
+        Cancel
     }
 }

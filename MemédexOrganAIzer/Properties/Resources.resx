@@ -1,0 +1,2559 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="meme_analyzer.py" xml:space="preserve">
+    <value>import os
+import sys
+from clip_interrogator import Config
+from PIL import Image
+from pathlib import Path
+from image_analysis import ImageAnalysis
+
+class MemeAnalyzer():
+ def __init__(self, clip_interrogator_path: str, low_vram: bool=False, device: str="cpu", clip_model_name: str="ViT-L-14/openai", caption_model_name: str="blip-large"):
+ 
+  # Parameters
+  self.clip_interrogator_path = clip_interrogator_path
+  self.image_extensions = ["*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp", "*.tiff"]  
+  
+  self.config = Config() 
+  self.config.quiet = True
+  self.config.device = device
+  self.config.clip_model_name = clip_model_name
+  self.config.caption_model_name = caption_model_name
+  self.config.data_path = os.path.join(self.clip_interrogator_path , 'data')
+  
+  if low_vram:
+    self.config.apply_low_vram_defaults()
+    
+  # Set the working directory
+  os.chdir(self.clip_interrogator_path)
+  
+  # Set module import path 
+  sys.path.append(self.clip_interrogator_path)
+  
+  print(f'Initializing ImageAnalysis...')
+  self.ia = ImageAnalysis(self.config)
+  
+  return
+ 
+ def analyze_one(self, image_path: str):
+  image = Image.open(image_path)
+  results = self.ia.analyze_image(image)
+  return results
+ 
+ def is_blank(self, s):
+  return s in (None, '') or not s.strip()
+</value>
+  </data>
+  <data name="attributes.txt" xml:space="preserve">
+    <value>animated
+clipart
+line drawing
+cartoon
+photograph
+transparent
+high-contrast
+low-contrast
+high-quality
+blurry
+pixelated
+compression artifacts
+corrupt</value>
+  </data>
+  <data name="categories.txt" xml:space="preserve">
+    <value>animals
+anime
+art
+cartoons
+comics
+celebrities
+clip art
+emoji
+fashion
+food
+gaming
+holiday
+identity
+interests
+memes
+movies
+music
+nature
+news
+politics
+science
+screenshot
+sports
+surreal
+transportation
+weird
+weather</value>
+  </data>
+  <data name="clip_interrogator.py" xml:space="preserve">
+    <value>import hashlib
+import math
+import numpy as np
+import open_clip
+import os
+import requests
+import time
+import torch
+
+from dataclasses import dataclass
+from PIL import Image
+from transformers import AutoProcessor, AutoModelForCausalLM, BlipForConditionalGeneration, Blip2ForConditionalGeneration
+from tqdm import tqdm
+from typing import List, Optional
+
+from safetensors.numpy import load_file, save_file
+
+CAPTION_MODELS = {
+    'blip-base': 'Salesforce/blip-image-captioning-base',   # 990MB
+    'blip-large': 'Salesforce/blip-image-captioning-large', # 1.9GB
+    'blip2-2.7b': 'Salesforce/blip2-opt-2.7b',              # 15.5GB
+    'blip2-flan-t5-xl': 'Salesforce/blip2-flan-t5-xl',      # 15.77GB
+    'git-large-coco': 'microsoft/git-large-coco',           # 1.58GB
+}
+
+CACHE_URL_BASE = 'https://huggingface.co/pharma/ci-preprocess/resolve/main/'
+
+@dataclass 
+class Config:
+    # models can optionally be passed in directly
+    caption_model = None
+    caption_processor = None
+    clip_model = None
+    clip_preprocess = None
+
+    # blip settings
+    caption_max_length: int = 32
+    caption_model_name: Optional[str] = 'blip-large' # use a key from CAPTION_MODELS or None
+    caption_offload: bool = False
+
+    # clip settings
+    clip_model_name: str = 'ViT-L-14/openai'
+    clip_model_path: Optional[str] = None
+    clip_offload: bool = False
+
+    # interrogator settings
+    cache_path: str = 'cache'   # path to store cached text embeddings
+    download_cache: bool = True # when true, cached embeds are downloaded from huggingface
+    chunk_size: int = 2048      # batch size for CLIP, use smaller for lower VRAM
+    data_path: str = os.path.join(os.path.dirname(__file__), 'data')
+    device: str = ("mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu")
+    flavor_intermediate_count: int = 2048
+    quiet: bool = False # when quiet progress bars are not shown
+
+    def apply_low_vram_defaults(self):
+        self.caption_model_name = 'blip-base'
+        self.caption_offload = True
+        self.clip_offload = True
+        self.chunk_size = 1024
+        self.flavor_intermediate_count = 1024
+
+class Interrogator():
+    def __init__(self, config: Config):
+        self.config = config
+        self.device = config.device
+        self.dtype = torch.float16 if self.device == 'cuda' else torch.float32
+        self.caption_offloaded = True
+        self.clip_offloaded = True
+        self.load_caption_model()
+        self.load_clip_model()
+
+    def load_caption_model(self):
+        if self.config.caption_model is None and self.config.caption_model_name:
+            if not self.config.quiet:
+                print(f"Loading caption model {self.config.caption_model_name}...")
+
+            model_path = CAPTION_MODELS[self.config.caption_model_name]
+            
+            print(f"model_path: {model_path}")
+            
+            if self.config.caption_model_name.startswith('git-'):
+                caption_model = AutoModelForCausalLM.from_pretrained(model_path, torch_dtype=torch.float32)
+            elif self.config.caption_model_name.startswith('blip2-'):
+                caption_model = Blip2ForConditionalGeneration.from_pretrained(model_path, torch_dtype=self.dtype)
+            else:
+                caption_model = BlipForConditionalGeneration.from_pretrained(model_path, torch_dtype=self.dtype)
+            self.caption_processor = AutoProcessor.from_pretrained(model_path)
+
+            caption_model.eval()
+            if not self.config.caption_offload:
+                caption_model = caption_model.to(self.config.device)
+            self.caption_model = caption_model
+        else:
+            self.caption_model = self.config.caption_model
+            self.caption_processor = self.config.caption_processor
+
+    def load_clip_model(self):
+        start_time = time.time()
+        config = self.config
+
+        clip_model_name, clip_model_pretrained_name = config.clip_model_name.split('/', 2)
+
+        if config.clip_model is None:
+            if not config.quiet:
+                print(f"Loading CLIP model {config.clip_model_name}...")
+
+            self.clip_model, _, self.clip_preprocess = open_clip.create_model_and_transforms(
+                clip_model_name, 
+                pretrained=clip_model_pretrained_name, 
+                precision='fp16' if config.device == 'cuda' else 'fp32',
+                device=config.device,
+                jit=False,
+                cache_dir=config.clip_model_path
+            )
+            self.clip_model.eval()
+        else:
+            self.clip_model = config.clip_model
+            self.clip_preprocess = config.clip_preprocess
+        self.tokenize = open_clip.get_tokenizer(clip_model_name)
+        
+        end_time = time.time()
+        if not config.quiet:
+            print(f"Loaded CLIP model and data in {end_time-start_time:.2f} seconds.")
+
+    def chain(
+        self, 
+        image_features: torch.Tensor, 
+        phrases: List[str], 
+        best_prompt: str="", 
+        best_sim: float=0, 
+        min_count: int=8,
+        max_count: int=32, 
+        desc="Chaining", 
+        reverse: bool=False
+    ) -&gt; str:
+        self._prepare_clip()
+
+        phrases = set(phrases)
+        if not best_prompt:
+            best_prompt = self.rank_top(image_features, [f for f in phrases], reverse=reverse)
+            best_sim = self.similarity(image_features, best_prompt)
+            phrases.remove(best_prompt)
+        curr_prompt, curr_sim = best_prompt, best_sim
+        
+        def check(addition: str, idx: int) -&gt; bool:
+            nonlocal best_prompt, best_sim, curr_prompt, curr_sim
+            prompt = curr_prompt + ", " + addition
+            sim = self.similarity(image_features, prompt)
+            if reverse:
+                sim = -sim
+            
+            if sim &gt; best_sim:
+                best_prompt, best_sim = prompt, sim
+            if sim &gt; curr_sim or idx &lt; min_count:
+                curr_prompt, curr_sim = prompt, sim
+                return True
+            return False
+
+        for idx in tqdm(range(max_count), desc=desc, disable=self.config.quiet):
+            best = self.rank_top(image_features, [f"{curr_prompt}, {f}" for f in phrases], reverse=reverse)
+            flave = best[len(curr_prompt)+2:]
+            if not check(flave, idx):
+                break
+            if _prompt_at_max_len(curr_prompt, self.tokenize):
+                break
+            phrases.remove(flave)
+
+        return best_prompt
+
+    def generate_caption(self, pil_image: Image) -&gt; str:
+        assert self.caption_model is not None, "No caption model loaded."
+        self._prepare_caption()
+        inputs = self.caption_processor(images=pil_image, return_tensors="pt").to(self.device)
+        if not self.config.caption_model_name.startswith('git-'):
+            inputs = inputs.to(self.dtype)
+        tokens = self.caption_model.generate(**inputs, max_new_tokens=self.config.caption_max_length)
+        return self.caption_processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
+
+    def image_to_features(self, image: Image) -&gt; torch.Tensor:
+        self._prepare_clip()
+        images = self.clip_preprocess(image).unsqueeze(0).to(self.device)
+        with torch.no_grad(), torch.cuda.amp.autocast():
+            image_features = self.clip_model.encode_image(images)
+            image_features /= image_features.norm(dim=-1, keepdim=True)
+        return image_features
+
+    def rank_top(self, image_features: torch.Tensor, text_array: List[str], reverse: bool=False) -&gt; str:
+        self._prepare_clip()
+        text_tokens = self.tokenize([text for text in text_array]).to(self.device)
+        with torch.no_grad(), torch.cuda.amp.autocast():
+            text_features = self.clip_model.encode_text(text_tokens)
+            text_features /= text_features.norm(dim=-1, keepdim=True)
+            similarity = text_features @ image_features.T
+            if reverse:
+                similarity = -similarity
+        return text_array[similarity.argmax().item()]
+
+    def similarity(self, image_features: torch.Tensor, text: str) -&gt; float:
+        self._prepare_clip()
+        text_tokens = self.tokenize([text]).to(self.device)
+        with torch.no_grad(), torch.cuda.amp.autocast():
+            text_features = self.clip_model.encode_text(text_tokens)
+            text_features /= text_features.norm(dim=-1, keepdim=True)
+            similarity = text_features @ image_features.T
+        return similarity[0][0].item()
+
+    def similarities(self, image_features: torch.Tensor, text_array: List[str]) -&gt; List[float]:
+        self._prepare_clip()
+        text_tokens = self.tokenize([text for text in text_array]).to(self.device)
+        with torch.no_grad(), torch.cuda.amp.autocast():
+            text_features = self.clip_model.encode_text(text_tokens)
+            text_features /= text_features.norm(dim=-1, keepdim=True)
+            similarity = text_features @ image_features.T
+        return similarity.T[0].tolist()
+
+    def _prepare_caption(self):
+        if self.config.clip_offload and not self.clip_offloaded:
+            self.clip_model = self.clip_model.to('cpu')
+            self.clip_offloaded = True
+        if self.caption_offloaded:
+            self.caption_model = self.caption_model.to(self.device)
+            self.caption_offloaded = False
+
+    def _prepare_clip(self):
+        if self.config.caption_offload and not self.caption_offloaded:
+            self.caption_model = self.caption_model.to('cpu')
+            self.caption_offloaded = True
+        if self.clip_offloaded:
+            self.clip_model = self.clip_model.to(self.device)
+            self.clip_offloaded = False
+
+
+class LabelTable():
+    def __init__(self, labels:List[str], desc:str, ci: Interrogator):
+        clip_model = ci.clip_model
+        config = ci.config
+        self.chunk_size = config.chunk_size
+        self.config = config
+        self.device = config.device
+        self.embeds = []
+        self.labels = labels
+        self.tokenize = ci.tokenize
+
+        hash = hashlib.sha256(",".join(labels).encode()).hexdigest()
+        sanitized_name = self.config.clip_model_name.replace('/', '_').replace('@', '_')
+        self._load_cached(desc, hash, sanitized_name)
+
+        if len(self.labels) != len(self.embeds):
+            self.embeds = []
+            chunks = np.array_split(self.labels, max(1, len(self.labels)/config.chunk_size))
+            for chunk in tqdm(chunks, desc=f"Preprocessing {desc}" if desc else None, disable=self.config.quiet):
+                text_tokens = self.tokenize(chunk).to(self.device)
+                with torch.no_grad(), torch.cuda.amp.autocast():
+                    text_features = clip_model.encode_text(text_tokens)
+                    text_features /= text_features.norm(dim=-1, keepdim=True)
+                    text_features = text_features.half().cpu().numpy()
+                for i in range(text_features.shape[0]):
+                    self.embeds.append(text_features[i])
+
+            if desc and self.config.cache_path:
+                os.makedirs(self.config.cache_path, exist_ok=True)
+                cache_filepath = os.path.join(self.config.cache_path, f"{sanitized_name}_{desc}.safetensors")
+                tensors = {
+                    "embeds": np.stack(self.embeds),
+                    "hash": np.array([ord(c) for c in hash], dtype=np.int8)
+                }
+                save_file(tensors, cache_filepath)
+
+        if self.device == 'cpu' or self.device == torch.device('cpu'):
+            self.embeds = [e.astype(np.float32) for e in self.embeds]
+
+    def _load_cached(self, desc:str, hash:str, sanitized_name:str) -&gt; bool:
+        if self.config.cache_path is None or desc is None:
+            return False
+
+        cached_safetensors = os.path.join(self.config.cache_path, f"{sanitized_name}_{desc}.safetensors")
+
+        if self.config.download_cache and not os.path.exists(cached_safetensors):
+            download_url = CACHE_URL_BASE + f"{sanitized_name}_{desc}.safetensors"
+            try:
+                os.makedirs(self.config.cache_path, exist_ok=True)
+                _download_file(download_url, cached_safetensors, quiet=self.config.quiet)
+            except Exception as e:
+                print(f"Failed to download {download_url}")
+                print(e)
+                return False                
+
+        if os.path.exists(cached_safetensors):
+            try:
+                tensors = load_file(cached_safetensors)
+            except Exception as e:
+                print(f"Failed to load {cached_safetensors}")
+                print(e)
+                return False
+            if 'hash' in tensors and 'embeds' in tensors:
+                if np.array_equal(tensors['hash'], np.array([ord(c) for c in hash], dtype=np.int8)):
+                    self.embeds = tensors['embeds']
+                    if len(self.embeds.shape) == 2:
+                        self.embeds = [self.embeds[i] for i in range(self.embeds.shape[0])]
+                    return True
+
+        return False
+    
+    def _rank(self, image_features: torch.Tensor, text_embeds: torch.Tensor, top_count: int=1, reverse: bool=False) -&gt; str:
+        top_count = min(top_count, len(text_embeds))
+        text_embeds = torch.stack([torch.from_numpy(t) for t in text_embeds]).to(self.device)
+        with torch.cuda.amp.autocast():
+            similarity = image_features @ text_embeds.T
+            if reverse:
+                similarity = -similarity
+        _, top_labels = similarity.float().cpu().topk(top_count, dim=-1)
+        return [top_labels[0][i].numpy() for i in range(top_count)]
+
+    def rank(self, image_features: torch.Tensor, top_count: int=1, reverse: bool=False) -&gt; List[str]:
+        if len(self.labels) &lt;= self.chunk_size:
+            tops = self._rank(image_features, self.embeds, top_count=top_count, reverse=reverse)
+            return [self.labels[i] for i in tops]
+
+        num_chunks = int(math.ceil(len(self.labels)/self.chunk_size))
+        keep_per_chunk = int(self.chunk_size / num_chunks)
+
+        top_labels, top_embeds = [], []
+        for chunk_idx in tqdm(range(num_chunks), disable=self.config.quiet):
+            start = chunk_idx*self.chunk_size
+            stop = min(start+self.chunk_size, len(self.embeds))
+            tops = self._rank(image_features, self.embeds[start:stop], top_count=keep_per_chunk, reverse=reverse)
+            top_labels.extend([self.labels[start+i] for i in tops])
+            top_embeds.extend([self.embeds[start+i] for i in tops])
+
+        tops = self._rank(image_features, top_embeds, top_count=top_count)
+        return [top_labels[i] for i in tops]
+
+
+def _download_file(url: str, filepath: str, chunk_size: int = 4*1024*1024, quiet: bool = False):
+    r = requests.get(url, stream=True)
+    if r.status_code != 200:
+        return
+
+    file_size = int(r.headers.get("Content-Length", 0))
+    filename = url.split("/")[-1]
+    progress = tqdm(total=file_size, unit="B", unit_scale=True, desc=filename, disable=quiet)
+    with open(filepath, "wb") as f:
+        for chunk in r.iter_content(chunk_size=chunk_size):
+            if chunk:
+                f.write(chunk)
+                progress.update(len(chunk))
+    progress.close()
+
+def _merge_tables(tables: List[LabelTable], ci: Interrogator) -&gt; LabelTable:
+    m = LabelTable([], None, ci)
+    for table in tables:
+        m.labels.extend(table.labels)
+        m.embeds.extend(table.embeds)
+    return m
+
+def _prompt_at_max_len(text: str, tokenize) -&gt; bool:
+    tokens = tokenize([text])
+    return tokens[0][-1] != 0
+
+def _truncate_to_fit(text: str, tokenize) -&gt; str:
+    parts = text.split(', ')
+    new_text = parts[0]
+    for part in parts[1:]:
+        if _prompt_at_max_len(new_text + part, tokenize):
+            break
+        new_text += ', ' + part
+    return new_text
+
+def list_caption_models() -&gt; List[str]:
+    return list(CAPTION_MODELS.keys())
+
+def list_clip_models() -&gt; List[str]:
+    return ['/'.join(x) for x in open_clip.list_pretrained()]
+
+def load_list(data_path: str, filename: Optional[str] = None) -&gt; List[str]:
+    """Load a list of strings from a file."""
+    if filename is not None:
+        data_path = os.path.join(data_path, filename)
+    with open(data_path, 'r', encoding='utf-8', errors='replace') as f:
+        items = [line.strip() for line in f.readlines()]
+    return items
+</value>
+  </data>
+  <data name="colors.txt" xml:space="preserve">
+    <value>beige
+black
+black and white
+blue
+brown
+cyan
+green
+gray
+indigo
+infrared
+lime
+magenta
+neon
+orange
+pastel
+pink
+rainbow
+red
+shadow
+transparent
+violet
+white
+yellow</value>
+  </data>
+  <data name="emotions.txt" xml:space="preserve">
+    <value>admiration
+adoration
+amusement
+anger
+anticipation
+anxiety
+appreciation
+aroused
+awe
+awkward
+boredom
+calm
+confused
+conspiratorial
+craving
+disdain
+disgusted
+embarrassment
+empathy
+entrancement
+euphoric
+exciting
+fear
+friendship
+greed
+hatred
+horror
+incredulous
+indignation
+interest
+joy
+kindness
+love
+lust
+nostalgia
+paranoia
+patriotism
+pity
+pride
+psychedelic
+reflection
+relief
+romantic
+sadness
+satisfying
+shame
+sloth
+suffering
+surprise
+sympathy
+trust
+wholesome</value>
+  </data>
+  <data name="image_analysis.py" xml:space="preserve">
+    <value>import sys
+import time
+from clip_interrogator import Config, Interrogator, LabelTable, load_list
+from PIL import Image
+from pathlib import Path
+import torch.nn.functional as F
+
+class ImageAnalysis():
+ def __init__(self, config: Config):
+  
+  self.config = Config()
+  self.config = config
+  
+  if self.is_blank(self.config.clip_model_name):
+   self.config.clip_model_name = 'ViT-L-14/openai' #@param ["ViT-L-14/openai", "ViT-H-14/laion2b_s32b_b79k"]
+  
+  if self.is_blank(self.config.caption_model_name):
+   self.config.caption_model_name = 'blip-large' #@param ["blip-base", "blip-large", "git-large-coco"]
+  
+  if self.is_blank(self.config.data_path):
+   self.config.data_path = Path(__file__).parent.absolute().joinpath('data')
+  
+  self.ci = Interrogator(self.config)
+  
+  self.load_ranking_tables()
+  
+  return
+ 
+ def is_blank(self, s):
+  return s in (None, '') or not s.strip()
+    
+ def load_ranking_tables(self):
+  start_time = time.time()
+  
+  self.ci._prepare_clip()
+
+  self.table_attributes = LabelTable(load_list(self.config.data_path, 'attributes.txt'), "attributes", self.ci)
+  self.table_categories = LabelTable(load_list(self.config.data_path, 'categories.txt'), "categories", self.ci)
+  self.table_colors = LabelTable(load_list(self.config.data_path, 'colors.txt'), "colors", self.ci)
+  self.table_emotions = LabelTable(load_list(self.config.data_path, 'emotions.txt'), "emotions", self.ci)
+  self.table_memes = LabelTable(load_list(self.config.data_path, 'memes.txt'), "memes", self.ci)
+  self.table_nouns = LabelTable(load_list(self.config.data_path, 'nouns.txt'), "nouns", self.ci)
+  self.table_people = LabelTable(load_list(self.config.data_path, 'people.txt'), "people", self.ci)
+  self.table_popcultureadjectives = LabelTable(load_list(self.config.data_path, 'popcultureadjectives.txt'), "popcultureadjectives", self.ci)
+  self.table_reactions = LabelTable(load_list(self.config.data_path, 'reactions.txt'), "reactions", self.ci)
+  
+  end_time = time.time()
+  if not self.config.quiet:
+   print(f"Loaded Ranking Tables in {end_time-start_time:.2f} seconds.")
+  
+  return
+ 
+ def analyze_image(self, image: Image):
+  image = image.convert('RGB')
+  image_features = self.ci.image_to_features(image)
+  
+  top_attributes = self.table_attributes.rank(image_features, 2)
+  top_categories = self.table_categories.rank(image_features, 4)
+  top_color = self.table_colors.rank(image_features, 2)
+  top_emotions = self.table_emotions.rank(image_features, 3)
+  top_memes = self.table_memes.rank(image_features, 1)
+  top_nouns = self.table_nouns.rank(image_features, 5)
+  top_people = self.table_people.rank(image_features, 3)
+  top_popcultureadjectives = self.table_popcultureadjectives.rank(image_features, 7)
+  top_reactions = self.table_reactions.rank(image_features, 4)
+  
+  attributes_rank = {attribute: sim for attribute, sim in zip(top_attributes, self.ci.similarities(image_features, top_attributes))}
+  category_ranks = {category: sim for category, sim in zip(top_categories, self.ci.similarities(image_features, top_categories))}
+  color_ranks = {color: sim for color, sim in zip(top_color, self.ci.similarities(image_features, top_color))}
+  emotions_ranks = {emotion: sim for emotion, sim in zip(top_emotions, self.ci.similarities(image_features, top_emotions))}
+  meme_ranks = {meme: sim for meme, sim in zip(top_memes, self.ci.similarities(image_features, top_memes))}
+  noun_ranks = {noun: sim for noun, sim in zip(top_nouns, self.ci.similarities(image_features, top_nouns))}
+  people_ranks = {people: sim for people, sim in zip(top_people, self.ci.similarities(image_features, top_people))}
+  popcultureadjective_ranks = {popcultureadjective: sim for popcultureadjective, sim in zip(top_popcultureadjectives, self.ci.similarities(image_features, top_popcultureadjectives))}
+  reaction_ranks = {reaction: sim for reaction, sim in zip(top_reactions, self.ci.similarities(image_features, top_reactions))}
+  
+  weights = []
+  weights.extend(attributes_rank.values())
+  weights.extend(category_ranks.values())
+  weights.extend(color_ranks.values())
+  weights.extend(emotions_ranks.values())
+  weights.extend(meme_ranks.values())
+  weights.extend(noun_ranks.values())
+  weights.extend(people_ranks.values())
+  weights.extend(popcultureadjective_ranks.values())
+  weights.extend(reaction_ranks.values())
+  
+  total = sum(weights)
+  
+  return { 
+   #" Top Colors": top_color, 
+   #" Top Attributes": top_attributes, 
+   #" Top Emotions": top_emotions,  
+   #" Top Categories": top_categories,  
+   #" Top Memes": top_memes,  
+   #" Top Nouns": top_nouns, 
+   #" Top People": top_people, 
+   #" Top Reactions": top_reactions, 
+   #" Top Adjectives from pop-culture": top_popcultureadjectives, 
+   #" Top Artists": top_artists, 
+   #" Top Artistic Movements": top_movements, 
+   "color_ranks": color_ranks, 
+   "attributes_rank": attributes_rank, 
+   "emotions_ranks": emotions_ranks, 
+   "meme_ranks": meme_ranks, 
+   "category_ranks": category_ranks, 
+   "noun_ranks": noun_ranks, 
+   "people_ranks": people_ranks, 
+   "reaction_ranks": reaction_ranks, 
+   "popcultureadjective_ranks": popcultureadjective_ranks,
+  }
+</value>
+  </data>
+  <data name="memes.txt" xml:space="preserve">
+    <value>a train hitting a school bus
+achievement unlocked
+advice animal
+afraid to ask
+ain't nobody got time for that
+all my homies hate
+always has been
+am i the only one around here
+american chopper
+anakin padme 4 panel
+ancient aliens
+and everybody loses their minds
+and its gone
+angry baby
+anime girl hiding from terminator
+arthur fist
+asian father
+average fan vs average enjoyer
+awkward moment
+back in my day
+bad luck
+bad pun
+batman signal
+bell curve
+bernie i am once again asking
+best i can do
+bike fall
+bill signing
+blurst
+boardroom meeting suggestion
+captain picard
+car salesman
+cat
+change my mind
+clown applying makeup
+come on do something
+demotivational poster
+disappearing kid
+distracted boyfriend
+doge
+domino effect
+drake hotline
+drowning kid in the pool
+dumbest man alive
+every time you x god kills a kitten
+facepalm
+first time
+first world problems
+flex tape
+gangsta's paradise
+good guy
+gru's plan
+grumpy cat
+guess i'll die
+hexagon
+hide the pain
+high five
+i bet he's thinking about other women
+i'm the captain now
+is this a x
+keep calm and x on
+kermit but that's none of my business
+kill yourself
+left exit off ramp
+let me in
+lolcats
+look at me
+loss
+marked safe from
+mask reveal
+math is math
+matrix morpheus
+maury lie detector
+me and the boys
+me explaining to my mom
+men in suits
+milk carton
+mocking spongebob
+monkey puppet
+mother ignoring kid drowning in a pool
+motivational poster
+never ask a woman her age
+no bitches
+o rly?
+octagon
+oh no...
+oh yeah!
+once i am again asking
+one does not simply
+one girl five guys
+overly attached girlfriend
+panik kalm panik
+penguin
+pentagon
+pepperidge farm remembers
+philosoraptor
+pity the fool
+plague doctor
+presidential alert
+prove me wrong
+puffin
+put it somewhere else
+rage comics
+roll safe think about it
+running away balloon
+sad pablo escobar
+satisfied seal
+say it again
+say the line
+scared cat
+scumbag steve
+second breakfast
+see nobody cares
+shrek running
+shut up and take my money
+skeptical
+slaps roof of
+sleeping
+slowpoke
+smiling
+so hot right now
+so i got that going for me which is nice
+socially awkward
+soldier protecting sleeping child
+soyboy vs chad
+spiderman pointing at himself
+spotify wrapped
+starter pack
+stonks
+success kid
+sudden clarity
+sure grandma let's get you to bed
+surprised pikachu
+sweating bullets
+table flip
+that would be great
+that's a paddling
+the future world if
+the most interesting man in the world
+the rock driving
+the scroll of truth
+these aren't the droids you were looking for
+they don't know
+they're the same picture
+thinking black guy
+third world skeptical kid
+this is fine
+too damn high
+trade offer
+traumatized
+tuxedo winnie the pooh
+two buttons
+types of headaches
+unhelpful high school teacher
+uno cards
+unpopular opinion
+waiting skeleton
+wake up babe
+warning sign
+wat
+we are not the same
+weak vs strong
+well yes but actually no
+what did it cost
+what do we want
+what gives people feelings of power
+what if i told you
+when i'm in a competition and my opponent is
+whisper and goosebumps
+who wants to be a millionaire?
+who would win?
+why can't i hold all these limes
+why can't you just be normal
+winter is coming
+woman yelling at cat
+x all the y
+y u no
+y'all got any more of that x
+yes honey
+yo dawg heard you
+you can't defeat me
+you get a
+you guys are getting paid
+you know, i'm something of a scientist myself
+you should feel bad
+you the real mvp</value>
+  </data>
+  <data name="nouns.txt" xml:space="preserve">
+    <value>ad nauseum
+alcohol
+alternative
+altruism
+analysis
+ancient
+anime
+anthropology
+anthropology
+aphorism
+apostasy
+applying makeup
+archetype
+art
+astrobiology
+atom
+babble
+backpropagation
+bad
+bandwagon
+bear
+belief
+bio
+bioassay
+biologist
+biology
+biotechnology
+bird
+birther
+black guy
+black guy
+blog
+boat
+body
+boogeyman
+boomer
+borg
+boy
+boyfriend
+brain
+brain 
+brain cell
+brainwave
+brand
+buff
+bullshit
+business
+buzzword
+canard
+cartography
+cartoon
+cat
+catchphrase
+cell
+centrist
+cerebral
+chad
+challenge
+charity
+chatroom
+chef
+christ
+christianity
+clip
+clown
+cocaine
+cognition
+comedy
+comic
+comment
+commie
+communist
+community
+competition
+compulsive
+computationalism
+conceive
+concept
+conception
+conceptional
+conceptual
+condescending
+confession
+confused
+congratulations
+consciousness
+conservatism
+conservative
+conspiracy
+conspiracy theory
+content
+convo
+cool
+copernicus
+copycat
+copypasta
+corporate
+crab
+craze
+crime
+crypto
+cult
+culture
+culturgen
+cute
+cytology
+dancing
+dangerous
+darwinism
+data
+dead
+delirium
+democratic
+disappears
+disappointed
+disaster
+discussion
+disease
+disinformation
+distracted
+dna
+dog
+dog
+doge
+dogma
+door
+douche
+drugs
+ecology
+effort
+emotional
+empirical
+encyclopedic
+epic
+epidemiology
+epistemology
+evidence
+evil
+evolution
+explaining
+extinction
+face
+facepalm
+factoid
+fad
+fail
+faith
+falsehood
+fan
+fart
+fashion
+fat
+fear
+feminism
+fight
+finally
+fire
+friendship
+funny
+funny
+gag
+gaming
+gen alpha
+gen x
+gen z
+generation
+genetics
+gif
+giga
+gimmick
+girl
+gnome
+gollum
+grandma
+grave
+greek
+groupthink
+growth
+hacker
+handshake
+hashtag
+hate
+heaven
+heavy
+hell
+hotmail
+huffington post
+humor
+hypothesis
+idea
+ideal
+idiocracy
+image
+imagination
+imagine
+imitation
+inception
+inconstancy
+industrial
+infectious
+infidels
+information
+inhaling
+intelligence
+interpolation
+inuendo
+joke
+joke
+kermit
+knowledge
+law
+leftism
+liberal
+libertarian
+live
+logo
+lol
+low
+macro
+marxism
+mean
+media
+melody
+meme
+memes
+memory
+mental
+messaging
+meta
+metaphor
+meth
+microbiology
+millennial
+mind
+mind
+misinformation
+misleading
+mmorpg
+modernism
+monasterium
+monkeys
+myth
+narrative
+natural
+neoconservativism
+neologism
+neurobiology
+neuron
+neuroscience
+news
+niche
+observation
+paradigm
+parody
+phenomenon
+philosophy
+photo
+phrase
+phrenology
+pigeon
+pill
+pizza
+popular
+pragmatism
+precognition
+presentation
+propaganda
+pseudoscience
+psychoactive
+psychology
+quote
+rant
+rationalism
+rave
+reaction
+reason
+rectification
+red
+reddit
+reference
+reflection
+religion
+republican
+revisionism
+rumor
+sacrament
+satire
+scam
+science
+screed
+screenshot
+scripture
+seagull
+sealion
+semiotic
+sheet music
+shitpost
+sleep
+social sciences
+socialist
+sociology
+squat
+star
+stereotype
+story
+strawman
+subconscious
+subjective
+suicide
+supremacy
+taboo
+talk
+technology
+template
+the internet
+theoretical
+tiktok
+toddler
+tough
+transcendentalism
+trademark
+trash
+troll
+trope
+tumblr
+tweet
+twitter
+ufology
+utopianism
+video
+viral
+weed
+what the fuck
+willy wonka
+window
+woman
+wonka
+youtube
+zeitgeist
+zionism</value>
+  </data>
+  <data name="people.txt" xml:space="preserve">
+    <value>alexandria ocasio cortez
+archer
+barney
+bart
+batman
+bender
+bernie sanders
+bugs bunny
+charlie
+chris rock
+chuck norris
+dave chappelle
+dexter
+donald trump
+dr evil
+drake
+family guy
+fry
+futurama
+game of thrones
+gandalf
+giorgio tsoukalos
+gordon ramsay
+grim reaper
+gus fring
+hannibal
+homer
+jack sparrow
+jackie chan
+jerry mouse
+joe biden
+joey
+johnny depp
+joker
+keanu
+kermit
+kevin hart
+leonardo da vinci
+leonardo dicaprio
+liam neeson taken
+lion king
+lisa simpson
+ludwig van beethoven
+megamind
+moe
+mr bean
+mr incredible
+mr krabs
+mr t
+nick cage
+obama
+obi wan kenobi
+oprah
+pablo escobar
+patrick
+pawn stars
+pedro pascal
+pennywise
+peter griffin
+peter parker
+phoebe
+picard
+pikachu
+richard dawkins
+robert downey jr
+robin
+rush limbaugh
+scooby doo
+scumbag steve
+shaq
+simba
+simpsons
+skinner
+socrates
+south park
+sparta
+spiderman
+spirit halloween
+spongebob
+squidward
+star trek
+star wars 
+starwars
+steve buscemi
+steve harvey
+thanos
+the office
+tom cat
+toystory
+uncle sam
+undertaker
+vince mcmahon
+will smith
+willy wonka
+winnie the pooh
+wolverine
+wonka
+yoda
+zoidberg</value>
+  </data>
+  <data name="popcultureadjectives.txt" xml:space="preserve">
+    <value>able
+above
+absolute
+abstract
+absurd
+abusive
+academic
+acceptable
+accessible
+accountable
+accurate
+active
+actual
+added
+additional
+adequate
+administrative
+adorable
+advanced
+affordable
+afraid
+african
+aggressive
+agricultural
+alert
+alien
+alive
+alleged
+alone
+alright
+alternate
+alternative
+amazed
+amazing
+ambitious
+american
+ancient
+annoying
+annual
+anonymous
+apparent
+applicable
+appropriate
+arab
+arctic
+armed
+arrogant
+artificial
+artistic
+asexual
+ashamed
+asian
+asleep
+assistant
+associated
+athletic
+atomic
+attractive
+audio
+australian
+authentic
+automatic
+available
+average
+awake
+aware
+awesome
+awful
+bad
+balanced
+bare
+basic
+beautiful
+beloved
+beneficial
+best
+better
+biblical
+big
+bigger
+biggest
+biological
+bitter
+bizarre
+blank
+blessed
+blind
+bloody
+bold
+boring
+bottom
+brave
+brief
+bright
+brilliant
+british
+broad
+broader
+broken
+brutal
+burning
+busy
+called
+canadian
+capable
+careful
+casual
+catholic
+central
+certain
+challenging
+changing
+charming
+cheap
+cheaper
+chemical
+chief
+chinese
+christian
+chronic
+civil
+civilian
+classic
+classical
+clean
+clear
+clever
+clinical
+close
+closed
+closer
+closest
+cognitive
+cold
+collective
+combined
+comfortable
+comic
+coming
+commercial
+common
+communist
+comparable
+compelling
+competent
+competitive
+complete
+complex
+complicated
+comprehensive
+concerned
+concrete
+confident
+confusing
+congressional
+conscious
+conservative
+considerable
+consistent
+conspiracy
+constant
+constitutional
+contemporary
+content
+continued
+continuing
+continuous
+controversial
+convenient
+conventional
+convinced
+convincing
+cool
+corporate
+correct
+corrupt
+countless
+crackhead
+crackpot
+crazy
+creative
+credible
+creepy
+criminal
+critical
+crucial
+crude
+cruel
+cultural
+curious
+current
+cute
+daily
+damn
+dangerous
+dark
+dead
+deadly
+deaf
+decent
+dedicated
+deep
+deeper
+defensive
+delicious
+democratic
+demographic
+dependent
+depressed
+desperate
+destructive
+detailed
+devastating
+developed
+developing
+different
+difficult
+digital
+diplomatic
+direct
+dirty
+disabled
+disappointed
+disappointing
+disgusting
+distant
+distinct
+disturbing
+diverse
+divine
+domestic
+dominant
+double
+downtown
+dramatic
+driving
+drunk
+dry
+due
+dumb
+dying
+dynamic
+eager
+earlier
+early
+easier
+eastern
+easy
+economic
+editorial
+educated
+educational
+effective
+efficient
+egyptian
+elderly
+elected
+electoral
+electric
+electrical
+electronic
+elementary
+eligible
+emerging
+emotional
+empty
+encouraging
+endless
+english
+enjoyable
+enormous
+entertaining
+entire
+environmental
+epic
+equal
+equivalent
+essential
+estimated
+eternal
+ethical
+ethnic
+european
+everyday
+evident
+evil
+evolutionary
+exact
+excellent
+excessive
+exciting
+exclusive
+existing
+expected
+expensive
+experienced
+experimental
+explicit
+extended
+extensive
+external
+extra
+extraordinary
+extreme
+fabulous
+failed
+fair
+faithful
+fake
+false
+familiar
+famous
+fancy
+fantastic
+far
+fascinating
+fast
+faster
+fat
+fatal
+favorite
+federal
+fellow
+female
+final
+financial
+fine
+finest
+firm
+fiscal
+fit
+fixed
+flash
+flat
+flawed
+flexible
+flying
+following
+foolish
+forced
+foreign
+formal
+fortunate
+founding
+free
+french
+frequent
+fresh
+front
+frozen
+frustrating
+fucking
+full
+fun
+functional
+fundamental
+funny
+furious
+further
+future
+gay
+geeky
+general
+generic
+generous
+genetic
+gentle
+genuine
+german
+giant
+given
+glad
+global
+glorious
+goddamn
+golden
+good
+gorgeous
+grand
+graphic
+grateful
+great
+greater
+greatest
+greek
+gross
+growing
+guilty
+handsome
+handy
+happier
+happy
+hard
+harder
+hardest
+harmful
+harsh
+head
+healthy
+heavy
+helpful
+heterosexual
+hidden
+high
+higher
+highest
+hilarious
+hispanic
+historic
+historical
+holy
+homeless
+homosexual
+honest
+hostile
+hot
+huge
+human
+humble
+hungry
+hurt
+ideal
+identical
+ideological
+ignorant
+ill
+illegal
+immediate
+immune
+important
+impossible
+impressive
+improved
+inappropriate
+inclined
+incorrect
+increased
+increasing
+incredible
+independent
+indian
+individual
+industrial
+inevitable
+infinite
+influential
+inherent
+initial
+inner
+innocent
+innovative
+insane
+instant
+intact
+intellectual
+intelligent
+intense
+interactive
+interesting
+internal
+international
+intimate
+invisible
+involved
+iranian
+iraqi
+irish
+ironic
+irrational
+irrelevant
+islamic
+israeli
+italian
+japanese
+jealous
+jewish
+joint
+judicial
+junior
+just
+key
+killed
+known
+korean
+lame
+large
+larger
+largest
+late
+later
+latest
+latin
+lazy
+leading
+left
+legal
+legislative
+legitimate
+lesser
+level
+liberal
+libertarian
+light
+like
+likely
+limited
+liquid
+literal
+literary
+little
+live
+living
+local
+logical
+lonely
+long
+longer
+loose
+lost
+loud
+lousy
+loving
+low
+lower
+lowest
+loyal
+lucky
+mad
+magic
+magical
+magnetic
+main
+mainstream
+major
+male
+mandatory
+marine
+married
+mass
+massive
+mathematical
+mature
+maximum
+mean
+meaningful
+meaningless
+mechanical
+medical
+mental
+mere
+merry
+mexican
+mid
+middle
+mighty
+mild
+military
+minimal
+minimum
+minor
+miserable
+misleading
+missing
+mixed
+mobile
+moderate
+modern
+modest
+monetary
+monthly
+moral
+multiple
+musical
+muslim
+mutual
+mysterious
+naive
+naked
+narrow
+nasty
+national
+native
+natural
+nazi
+near
+nearby
+neat
+necessary
+negative
+nerdy
+nervous
+net
+neutral
+new
+newest
+nice
+noble
+nonprofit
+normal
+northern
+notable
+novel
+nuclear
+numerous
+objective
+obsessed
+obvious
+occasional
+odd
+off
+offensive
+official
+okay
+old
+older
+oldest
+olympic
+ongoing
+online
+only
+open
+operating
+opposite
+optimistic
+oral
+ordinary
+organic
+organized
+original
+other
+others
+outer
+outside
+outstanding
+overall
+overwhelming
+paid
+painful
+palestinian
+pansexual
+paranoid
+partial
+particular
+partisan
+passing
+passionate
+passive
+past
+pathetic
+patient
+peaceful
+perfect
+permanent
+personal
+petty
+philosophical
+physical
+plain
+planned
+plausible
+pleasant
+pleased
+pointless
+polite
+political
+poor
+popular
+positive
+possible
+potential
+powerful
+practical
+precious
+precise
+predictable
+pregnant
+present
+presidential
+pretty
+previous
+primary
+prime
+principal
+prior
+private
+pro
+productive
+professional
+profitable
+profound
+progressive
+prominent
+promising
+proper
+proposed
+protective
+proud
+psychic
+psychological
+public
+pure
+purple
+qualified
+questionable
+quick
+quiet
+racial
+racist
+radical
+random
+rapid
+rare
+rational
+raw
+ready
+real
+realistic
+reasonable
+recent
+regional
+registered
+regular
+regulatory
+related
+relative
+relevant
+reliable
+religious
+remaining
+remarkable
+remote
+renewable
+representative
+republican
+required
+reserve
+respective
+responsible
+retail
+retired
+revolutionary
+rich
+ridiculous
+right
+righteous
+risky
+rolling
+roman
+rough
+round
+royal
+rude
+running
+rural
+russian
+sacred
+safe
+said
+scared
+scary
+scientific
+secondary
+secret
+secular
+secure
+select
+selfish
+senior
+sensible
+sensitive
+separate
+serial
+serious
+severe
+sexual
+sexy
+shallow
+shared
+sharp
+sheer
+shocked
+shocking
+short
+shorter
+shy
+sick
+significant
+silent
+silly
+similar
+simple
+sincere
+single
+skeptical
+skilled
+skinny
+slight
+slow
+small
+smaller
+smart
+smarter
+smooth
+social
+socialist
+soft
+solar
+sole
+solid
+sophisticated
+sorry
+southern
+soviet
+spanish
+spare
+special
+specific
+spectacular
+spiritual
+square
+stable
+standard
+starving
+static
+statistical
+steady
+still
+straight
+strange
+strategic
+strict
+strong
+stronger
+strongest
+structural
+stunning
+stupid
+subjective
+subsequent
+substantial
+subtle
+successful
+sudden
+sufficient
+suitable
+sunny
+super
+superior
+supernatural
+supporting
+supportive
+supposed
+supreme
+sure
+surprising
+suspicious
+sustainable
+sweet
+syrian
+talented
+tall
+technical
+technological
+teenage
+temporary
+terrible
+terrific
+terrorist
+thankful
+theoretical
+thick
+thin
+thoughtful
+tight
+tiny
+tired
+top
+total
+tough
+toxic
+traditional
+tragic
+transparent
+tremendous
+tribal
+tricky
+tropical
+true
+typical
+ugly
+ultimate
+unable
+unbelievable
+unclear
+uncomfortable
+underlying
+unemployed
+unexpected
+unfair
+unfortunate
+unhappy
+unique
+united
+universal
+unknown
+unlike
+unlikely
+unlimited
+unnecessary
+unprecedented
+unusual
+upcoming
+upper
+upset
+urban
+urgent
+used
+useful
+useless
+usual
+vague
+valid
+valuable
+various
+vast
+verbal
+very
+viable
+vice
+vicious
+violent
+virtual
+visible
+visual
+vital
+vocal
+voluntary
+vulnerable
+warm
+weak
+wealthy
+weekly
+weird
+welcome
+well
+western
+wet
+whole
+wicked
+wide
+wider
+widespread
+wild
+willing
+winning
+wise
+wonderful
+wooden
+working
+worried
+worse
+worst
+worthless
+worthy
+written
+wrong
+young
+younger</value>
+  </data>
+  <data name="reactions.txt" xml:space="preserve">
+    <value>afraid
+agree
+applause
+amused
+angry
+annoyed
+aroused
+awesome
+awkward
+aww
+bored
+bye
+chill out
+clapping
+confused
+congratulations
+crazy
+cry
+dance
+deal with it
+disappointed
+disgusted
+displeasure
+do not want
+drinking
+drunk
+duh
+embarrassed
+eww
+excited
+fainting
+falling
+fighting
+finger guns
+fist bump
+flirt
+good luck
+good morning
+good night
+happy
+hello
+high five
+hugs
+hungry
+kidding
+kiss
+laughing
+lazy
+lol
+love
+miss you
+nervous
+no
+oh my god
+ok
+oops
+ouch
+please
+pout
+running
+sad
+scared
+shrug
+sigh
+singing
+slapping
+sleeping
+sleepy
+smile
+smiling
+smoking
+sneezing
+sorry
+stressed
+surprised
+thank you
+thumbs up
+whatever
+why
+wink
+wow
+yes
+youre welcome</value>
+  </data>
+  <data name="requirements.txt" xml:space="preserve">
+    <value>accelerate==0.25.0
+aiofiles==23.2.1
+altair==5.2.0
+annotated-types==0.6.0
+anyio==4.2.0
+attrs==23.1.0
+certifi==2023.11.17
+charset-normalizer==3.3.2
+click==8.1.7
+clip-interrogator==0.6.0
+colorama==0.4.6
+contourpy==1.2.0
+cycler==0.12.1
+exceptiongroup==1.2.0
+fastapi==0.108.0
+ffmpy==0.3.1
+filelock==3.13.1
+fonttools==4.47.0
+fsspec==2023.12.2
+ftfy==6.1.3
+gradio==4.12.0
+gradio_client==0.8.0
+h11==0.14.0
+httpcore==1.0.2
+httpx==0.26.0
+huggingface-hub==0.20.1
+idna==3.6
+importlib-resources==6.1.1
+Jinja2==3.1.2
+jsonschema==4.20.0
+jsonschema-specifications==2023.12.1
+kiwisolver==1.4.5
+markdown-it-py==3.0.0
+MarkupSafe==2.1.3
+matplotlib==3.8.2
+mdurl==0.1.2
+mpmath==1.3.0
+networkx==3.2.1
+numpy==1.26.2
+open-clip-torch==2.23.0
+orjson==3.9.10
+packaging==24.0
+pandas==2.1.4
+Pillow==10.1.0
+protobuf==4.25.1
+psutil==5.9.7
+pydantic==2.5.3
+pydantic_core==2.14.6
+pydub==0.25.1
+Pygments==2.17.2
+pyparsing==3.1.1
+python-dateutil==2.8.2
+python-multipart==0.0.6
+pytz==2023.3.post1
+PyYAML==6.0.1
+referencing==0.32.0
+regex==2023.12.25
+requests==2.31.0
+rich==13.7.0
+rpds-py==0.15.2
+safetensors==0.4.1
+semantic-version==2.10.0
+sentencepiece==0.1.99
+shellingham==1.5.4
+six==1.16.0
+sniffio==1.3.0
+starlette==0.32.0.post1
+sympy==1.12
+timm==0.9.12
+tokenizers==0.15.0
+tomlkit==0.12.0
+toolz==0.12.0
+torch==2.1.2
+torchvision==0.16.2
+tqdm==4.66.1
+transformers==4.36.2
+typer==0.9.0
+typing_extensions==4.9.0
+tzdata==2023.3
+urllib3==2.1.0
+uvicorn==0.25.0
+wcwidth==0.2.12
+websockets==11.0.3
+zipp==3.20
+</value>
+  </data>
+</root>

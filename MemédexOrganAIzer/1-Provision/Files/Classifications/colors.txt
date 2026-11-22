@@ -1,0 +1,23 @@
+beige
+black
+black and white
+blue
+brown
+cyan
+green
+gray
+indigo
+infrared
+lime
+magenta
+neon
+orange
+pastel
+pink
+rainbow
+red
+shadow
+transparent
+violet
+white
+yellow
