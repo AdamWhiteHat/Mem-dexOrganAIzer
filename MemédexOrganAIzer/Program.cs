@@ -1,3 +1,4 @@
+using MemédexOrganAIzer._0_GatherInfo.Controls;
 using MemédexOrganAIzer._0_GatherInfo.Models;
 using MemédexOrganAIzer._0_GatherInfo.Views;
 using MemédexOrganAIzer._1_Provision.Scripts;
@@ -6,6 +7,8 @@ namespace MemédexOrganAIzer
 {
     internal static class Program
     {
+        internal static WizardWorkflow workflow;
+
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>
@@ -16,40 +19,19 @@ namespace MemédexOrganAIzer
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            WelcomeForm welcomeForm = new WelcomeForm();
-            welcomeForm.FormClosed += WelcomeForm_FormClosed;
-            welcomeForm.Show();
+            List<WizardDialog> dialogs = new List<WizardDialog>()
+            {
+                new WelcomeForm(),
+                new ConfigurationForm(),
+                new ProvisionForm(),
+                new ScanForm(),
+                new SummaryForm()
+            };
+
+            workflow = new WizardWorkflow(dialogs);
+            workflow.Begin();
 
             Application.Run();
-        }
-
-        private static void WelcomeForm_FormClosed(object? sender, FormClosedEventArgs e)
-        {
-            WelcomeForm welcomeForm = (WelcomeForm)sender;
-            if (welcomeForm.DialogResult == DialogResult.Continue)
-            {
-                ConfigurationForm configurationForm = new ConfigurationForm();
-                configurationForm.FormClosed += ConfigurationForm_FormClosed;
-                configurationForm.Show();
-            }
-            else if (welcomeForm.DialogResult == DialogResult.Cancel)
-            {
-                Application.Exit();
-            }
-        }
-
-        private static void ConfigurationForm_FormClosed(object? sender, FormClosedEventArgs e)
-        {
-            ConfigurationForm configurationForm = (ConfigurationForm)sender;
-            if (configurationForm.DialogResult == DialogResult.Continue)
-            {
-                // Serialize the gathered configurations
-                Application.Exit();
-            }
-            else if (configurationForm.DialogResult == DialogResult.Cancel)
-            {
-                Application.Exit();
-            }
         }
     }
 }

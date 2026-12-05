@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MemédexOrganAIzer._0_GatherInfo.Controls
 {
-    public abstract class WizardDialog : Form
+    public class WizardDialog : Form
     {
         public int WorkflowIndex { get; set; }
         public WizardWorkflow Workflow { get; set; }
@@ -21,28 +21,27 @@ namespace MemédexOrganAIzer._0_GatherInfo.Controls
         }
         private WizardDialogResult _wizardResult;
 
-        public WizardDialogResult ShowWizard()
+        public void ShowWizard()
         {
-            this.ShowDialog();
-            return _wizardResult;
+            this.Show();
         }
 
         protected void btnBack_Click(object sender, EventArgs e)
         {
             this.WizardResult = WizardDialogResult.Back;
-            this.Close();
+            Workflow.PreviousWizard();
         }
 
         protected void btnNext_Click(object sender, EventArgs e)
         {
             this.WizardResult = WizardDialogResult.Next;
-            this.Close();
+            Workflow.NextWizard();
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             this.WizardResult = WizardDialogResult.Cancel;
-            this.Close();
+            Workflow.CancelWizard();
         }
     }
 }

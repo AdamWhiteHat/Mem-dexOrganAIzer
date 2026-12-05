@@ -18,23 +18,5 @@ namespace MemédexOrganAIzer._0_GatherInfo.Views
         {
             InitializeComponent();
         }
-
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            this.WizardResult = WizardDialogResult.Back;
-            this.Close();
-        }
-
-        private void btnNext_Click(object sender, EventArgs e)
-        {
-            this.WizardResult = WizardDialogResult.Next;
-            this.Close();
-        }
-
-        private void btnCancel_Click(object sender, EventArgs e)
-        {
-            this.WizardResult = WizardDialogResult.Cancel;
-            this.Close();
-        }
     }
 }

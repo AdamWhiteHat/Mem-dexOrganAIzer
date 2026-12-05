@@ -26,21 +26,21 @@ namespace TestMemédexOrganAIzer
 
             Console.WriteLine("Provisioning...");
             using (Provision provision = new Provision(config))
-            {                
+            {
                 Console.WriteLine($"python -m venv \"{config.PythonVEnv.FullName}\"");
-                provision.SetupVirtualEnvironment();                
+                provision.SetupVirtualEnvironment();
 
                 Console.WriteLine("SetEnvironmentVariables:");
                 provision.SetEnvironmentVariables();
 
                 Console.WriteLine("InitializePythonRuntime:");
                 provision.InitializePythonRuntime();
-                                
+
                 Console.WriteLine($"pip install --upgrade pip");
                 provision.PipUpgradePip();
-               
+
                 Console.WriteLine($"pip install -r requirements.txt");
-                provision.PipInstallRequirementsTxt();                
+                provision.PipInstallRequirementsTxt();
 
                 Console.WriteLine($"Install: Python Scripts");
                 provision.InstallPythonScripts();
@@ -48,22 +48,26 @@ namespace TestMemédexOrganAIzer
                 Console.WriteLine($"Install: Classification Files");
                 provision.InstallClassificationFiles();
 
-                StringBuilder output = new StringBuilder();
-                List<MemeInformation> results = new List<MemeInformation>();
-                foreach (MemeInformation result in provision.CallPythonScript_AnalyzeFolder())
+                using (Scan scanner = new Scan(config))
                 {
-                    results.Add(result);
+                    StringBuilder output = new StringBuilder();
+                    List<MemeInformation> results = new List<MemeInformation>();
+                    foreach (MemeInformation result in scanner.CallPythonScript_AnalyzeFolder())
+                    {
+                        results.Add(result);
 
-                    string serialized = result.ToString();
-                    output.AppendLine(serialized);
-                    //Console.WriteLine(serialized);
+                        string serialized = result.ToString();
+                        output.AppendLine(serialized);
+                        //Console.WriteLine(serialized);
+                    }
+
+                    //string jsonResults = JsonConvert.SerializeObject(results, Formatting.Indented);
+                    //string jsonResults = string.Join(Environment.NewLine, results.Select(mi => mi.ToString()));
+
+                    string outputPath = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "output.txt");
+                    File.WriteAllText(outputPath, output.ToString());
+
                 }
-
-                //string jsonResults = JsonConvert.SerializeObject(results, Formatting.Indented);
-                //string jsonResults = string.Join(Environment.NewLine, results.Select(mi => mi.ToString()));
-
-                string outputPath = Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), "output.txt");
-                File.WriteAllText(outputPath, output.ToString());
             }
             Console.WriteLine();
             Console.WriteLine("Finished!");

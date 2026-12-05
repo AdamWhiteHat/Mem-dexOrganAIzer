@@ -12,8 +12,6 @@ using MemédexOrganAIzer._0_GatherInfo.Models;
 using MemédexOrganAIzer._2_ScanFiles;
 using Python.Runtime;
 using Python.Runtime.Codecs;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace MemédexOrganAIzer._1_Provision.Scripts
 {
@@ -164,82 +162,6 @@ namespace MemédexOrganAIzer._1_Provision.Scripts
             people_txt = Utility.CreateFileFromAssemblyResource(Configuration.PythonVEnvDataPath.FullName, "people.txt");
             popcultureadjectives_txt = Utility.CreateFileFromAssemblyResource(Configuration.PythonVEnvDataPath.FullName, "popcultureadjectives.txt");
             reactions_txt = Utility.CreateFileFromAssemblyResource(Configuration.PythonVEnvDataPath.FullName, "reactions.txt");
-        }
-
-        public IEnumerable<MemeInformation> CallPythonScript_AnalyzeFolder()
-        {
-            List<MemeInformation> results = new List<MemeInformation>();
-            using (Py.GILState gil = Py.GIL())
-            {
-                using (PyModule scope = Py.CreateScope())
-                {
-                    PyObject clip_interrogator_path = new PyString(Configuration.PythonVEnvClipInterrogator.FullName);
-
-                    PyObject device = new PyString("cpu");
-                    if (Configuration.IsCudaEnabled)
-                    {
-                        device = new PyString("cuda");
-                    }
-
-                    PyObject low_vram;
-                    if (Configuration.UseLessVRAM)
-                    {
-                        low_vram = PyObject.FromManagedObject(true);
-                    }
-                    else
-                    {
-                        low_vram = PyObject.FromManagedObject(false);
-                    }
-
-                    {
-                        dynamic ma = Py.Import("meme_analyzer");
-                        dynamic maClass = ma.MemeAnalyzer(clip_interrogator_path, low_vram, device);
-
-                        foreach (string imageFile in Utility.EnumerateMemeImages(Configuration.MemeFolders))
-                        {
-                            MemeInformation imageInfo = new MemeInformation(imageFile);
-
-                            using (PyObject image_path = new PyString(imageInfo.ImageFile.FullName))
-                            using (PyObject categories = maClass.InvokeMethod("analyze_one", image_path))
-                            {
-                                if (categories != null)
-                                {
-                                    PyDict catDict = new PyDict(categories);
-                                    Dictionary<string, PyDict> categoriesDictionary = Utility.ToDictionary<string, PyDict>(catDict);
-
-                                    Dictionary<string, Dictionary<string, float>> imageRankings =   new Dictionary<string, Dictionary<string, float>>();
-                                    foreach (KeyValuePair<string, PyDict> kvp in categoriesDictionary)
-                                    {
-                                        string key = kvp.Key;
-                                        Dictionary<string, float> value = Utility.ToDictionary<string, float>(kvp.Value);
-
-                                        imageRankings.Add(key, value);
-                                    }
-
-                                    imageInfo.ImageRankings = imageRankings;
-
-                                    List<PyDict> dictValues = categoriesDictionary.Values.ToList();
-                                    foreach (PyDict dictValue in dictValues)
-                                    {
-                                        dictValue.Dispose();
-                                    }
-                                    catDict.Dispose();
-                                }
-                            }
-
-                            results.Add(imageInfo);
-                            yield return imageInfo;
-                        }
-                    }
-
-                    clip_interrogator_path.Dispose();
-                    device.Dispose();
-                    low_vram.Dispose();
-
-
-                }
-            }
-            yield break;
         }
 
         public void Dispose()

@@ -9,10 +9,19 @@ namespace MemédexOrganAIzer._0_GatherInfo.Controls
 {
     public class WizardWorkflow : ICollection<WizardDialog>
     {
+        public int DialogCount
+        {
+            get
+            {
+                return _dialogs.Count;
+            }
+        }
+
         private int _currentIndex;
+        private WizardDialog _currentDialog;
         private List<WizardDialog> _dialogs;
 
-        public WizardWorkflow()
+        private WizardWorkflow()
         {
             _currentIndex = -1;
             _dialogs = new List<WizardDialog>();
@@ -72,46 +81,59 @@ namespace MemédexOrganAIzer._0_GatherInfo.Controls
         public IEnumerator<WizardDialog> GetEnumerator() => _dialogs.GetEnumerator();
         IEnumerator IEnumerable.GetEnumerator() => _dialogs.GetEnumerator();
 
+        public bool CanShowWizard(int wizardIndex)
+        {
+            if (wizardIndex < 0)
+            {
+                return false;
+            }
+            return (wizardIndex < DialogCount);
+        }
+
         public void Begin()
         {
             if (_currentIndex != -1)
             {
                 throw new Exception("Workflow is already running!");
             }
-            _currentIndex = 0;
+            NextWizard();
+        }
 
-            WizardDialog currentDialog;
-            WizardDialog nextDialog = _dialogs[_currentIndex];
+        public void PreviousWizard()
+        {
+            ShowWizard(_currentIndex - 1);
+        }
 
-            while (true)
+        public void NextWizard()
+        {
+            ShowWizard(_currentIndex + 1);
+        }
+
+        public void CancelWizard()
+        {
+            if (_currentDialog != null)
             {
-                currentDialog = nextDialog;
+                _currentDialog.Close();
+            }
+            Application.Exit();
+        }
 
-                WizardDialogResult result = currentDialog.ShowWizard();
-                switch (result)
-                {
-                    case WizardDialogResult.Back:
-                        _currentIndex--;
-                        break;
+        private void ShowWizard(int wizardIndex)
+        {
+            if (_currentDialog != null)
+            {
+                _currentDialog.Close();
+            }
 
-                    case WizardDialogResult.Next:
-                        _currentIndex++;
-                        break;
-
-                    case WizardDialogResult.Cancel:
-                        _currentIndex = -2;
-                        break;
-                }
-
-                if (_currentIndex >= 0 && _currentIndex < _dialogs.Count)
-                {
-                    nextDialog = _dialogs[_currentIndex];
-                }
-                else
-                {
-                    _currentIndex = -1;
-                    break;
-                }
+            if (CanShowWizard(wizardIndex))
+            {
+                _currentIndex = wizardIndex;
+                _currentDialog = _dialogs[_currentIndex];
+                _currentDialog.ShowWizard();
+            }
+            else
+            {
+                Application.Exit();
             }
         }
     }
